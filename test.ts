@@ -113,10 +113,6 @@ const admin: Admin = { role: "admin" };
 const user: User = { role: "user" };
 const guest: Guest = { role: "guest" };
 
-const noname: any = { role: "noname" };
-
 console.log("Admin:", filterTasks(tasks, admin));
 console.log("User:", filterTasks(tasks, user));
 console.log("Guest:", filterTasks(tasks, guest));
-
-console.log("NoName:", filterTasks(tasks, noname));
