@@ -1,118 +1,51 @@
 //1
-type BasicProduct = {
-  title: string;
-  price: number;
-};
 
-type DiscountProduct = {
-  discount: number;
-};
+type Admin = {
+    privileges: string[]
+}
+type User = {
+    name: string,
+    age: number
+}
 
-type FeaturedProduct = BasicProduct & DiscountProduct;
+type AdminUser = Admin & User
 
-const product: FeaturedProduct = {
-  title: "Sneakers",
-  price: 500,
-  discount: 10,
-};
-
-const getProductWithDiscount = (product: FeaturedProduct): string => {
-  const { title, price, discount } = product;
-  const priceWithDiscount = price - (price * discount) / 100;
-  return `Кроссовки ${title}. Цена: ${price}$. C учётом скидки ${priceWithDiscount}$`;
-};
-
-console.log(getProductWithDiscount(product));
+const person: AdminUser = {
+    name: 'Admin',
+    age: 29,
+    privileges: ['code', 'coffee', 'sleep']
+}
 
 //2
 
-let someVar: unknown = true;
+type Color = 'red' | 'green' | 'blue'
 
-const showVarType = (variable: unknown): void => {
-  if (typeof variable === "string") {
-    console.log(`${variable} - строка`);
-  }
-  if (typeof variable === "number") {
-    console.log(`${variable} - число`);
-  } else {
-    console.log("неизвестный тип");
-  }
-};
+const setColor = (color: Color): string => {
+    return `color - ${color}`
+}
 
-showVarType(someVar);
+console.log(setColor('red'))
+console.log(setColor('green'))
 
 //3
 
-type Admin = {
-  role: "admin";
-};
-
-type User = {
-  role: "user";
-};
-
-type Guest = {
-  role: "guest";
-};
-
-type Person = Admin | User | Guest;
-
-type Task = {
-  title: string;
-  isActive?: boolean;
-  isPublic?: boolean;
-  isHidden?: boolean;
-};
-
-function throwError(message: string): never {
-  throw new Error(message);
+interface Car {
+    brand:string,
+    model:string,
+    horsepower:number,
 }
 
-const filterTasks = (tasks: Task[], person: Person): Task[] => {
-  if (person.role === "admin") {
-    return tasks;
-  } else if (person.role === "guest") {
-    return tasks.filter((task) => task.isPublic === true);
-  } else if (person.role === "user") {
-    return tasks.filter((task) => task.isActive === true);
-  } else {
-    return throwError(`Неизвестная роль ${person}`);
-  }
-};
+interface ElectricCar extends Car{
+    batteryCapacity:number
+}
 
-const tasks: Task[] = [
-  {
-    title: "(User) Обычная задача",
-    isActive: true,
-    isPublic: true,
-  },
-  {
-    title: "(User) задача",
-    isActive: true,
-    isHidden: true,
-  },
-  {
-    title: "(User)Удалённая задача",
-    isActive: true,
-    isPublic: false,
-  },
-  {
-    title: "Неактивная задача",
-    isActive: false,
-    isPublic: true,
-  },
-  {
-    title: "(Admin) задача",
-    isActive: false,
-    isHidden: false,
-    isPublic: false,
-  },
-];
+const myCar:ElectricCar = {
+    brand: 'Tesla',
+    model: 'Y',
+    horsepower: 300,
+    batteryCapacity: 100,
+}
 
-const admin: Admin = { role: "admin" };
-const user: User = { role: "user" };
-const guest: Guest = { role: "guest" };
+console.log(myCar)
 
-console.log("Admin:", filterTasks(tasks, admin));
-console.log("User:", filterTasks(tasks, user));
-console.log("Guest:", filterTasks(tasks, guest));
+
