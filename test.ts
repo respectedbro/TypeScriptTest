@@ -4,12 +4,12 @@ const users: [string, number][] = [
   ["Nik", 22],
 ];
 
-const displayUser = (user: [string, number][]): string => {
+const displayUser = (user: [string, number]): string => {
   const [name, age] = user;
   return `Имя: ${name}. Возраст: ${age}`;
 };
 
-console.log(displayUser(users));
+users.forEach((user) => console.log(displayUser(users)));
 
 //2
 type Book = {
