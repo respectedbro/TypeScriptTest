@@ -1,51 +1,118 @@
 //1
 
-type Admin = {
-    privileges: string[]
-}
-type User = {
-    name: string,
-    age: number
+class Employee {
+    private name: string
+    private position: string
+    protected salary: number
+
+    constructor(name: string, position: string, salary: number) {
+        this.name = name
+        this.position = position
+        this.salary = salary
+    }
+
+    showInfo(): void {
+        console.log(`имя: ${this.name}, должность: ${this.position}, оклад: ${this.salary}`)
+    }
 }
 
-type AdminUser = Admin & User
+class Manager extends Employee {
+    public department: string
 
-const person: AdminUser = {
-    name: 'Admin',
-    age: 29,
-    privileges: ['code', 'coffee', 'sleep']
+    constructor(name: string, position: string, salary: number, department: string) {
+        super(name, position, salary)
+
+        this.department = department
+    }
+
+    managerInfo() {
+        super.showInfo()
+        console.log(`отдел: ${this.department}`)
+    }
+
 }
+
+const worker = new Manager('Max', 'менеджер', 290, 'продажи')
+
+worker.managerInfo()
 
 //2
 
-type Color = 'red' | 'green' | 'blue'
+abstract class Employee2 {
+    abstract calculateSalary(): number
 
-const setColor = (color: Color): string => {
-    return `color - ${color}`
 }
 
-console.log(setColor('red'))
-console.log(setColor('green'))
+class FullTimeEmployee extends Employee2 {
+    salary: number
+    bonus: number
+
+    constructor(salary: number, bonus: number) {
+        super()
+        this.salary = salary
+        this.bonus = bonus
+
+    }
+
+
+    calculateSalary(): number {
+        console.log(`зп с учётом премии ${this.salary + this.bonus}`)
+        return this.salary + this.bonus
+    }
+}
+
+
+class Freelancer extends Employee2 {
+    hourlyRate: number
+    hoursWorked: number
+
+    constructor(hourlyRate: number, hoursWorked: number) {
+        super()
+        this.hourlyRate = hourlyRate
+        this.hoursWorked = hoursWorked
+    }
+
+    calculateSalary(): number {
+        console.log(`зп: ${this.hourlyRate + this.hoursWorked}`)
+        return this.hourlyRate * this.hoursWorked
+    }
+}
+
+const freelancer = new FullTimeEmployee(200, 100)
+const fullTimeEmp = new Freelancer(400, 180)
+
+freelancer.calculateSalary()
+
+fullTimeEmp.calculateSalary()
 
 //3
 
-interface Car {
-    brand:string,
-    model:string,
-    horsepower:number,
+interface Dictionary {
+    [key: string]: any
 }
 
-interface ElectricCar extends Car{
-    batteryCapacity:number
+class MultiLanguageDictionary {
+    private dictionary:Dictionary = {}
+
+    addWord(language: string, word: string, translation: any):string {
+        if (!this.dictionary[language]) {
+            this.dictionary[language] = {};
+        }
+        this.dictionary[language][word] = translation
+        return `${word} добавлено`
+    }
+
+    wordTranslation(language: string, word: string):any {
+        return this.dictionary[language][word];
+    }
 }
 
-const myCar:ElectricCar = {
-    brand: 'Tesla',
-    model: 'Y',
-    horsepower: 300,
-    batteryCapacity: 100,
-}
+const myDictionary = new MultiLanguageDictionary();
 
-console.log(myCar)
+console.log(myDictionary.addWord('eng', 'dog', 'собакен'))
+console.log(myDictionary.addWord('eng', 'cat', 'кот'))
+console.log(myDictionary.addWord('eng', 'house', 'дом'))
 
-
+console.log(myDictionary.wordTranslation('eng', 'dog'))
+console.log(myDictionary.wordTranslation('eng', 'cat'))
+console.log(myDictionary.wordTranslation('eng', 'house'))
