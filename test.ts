@@ -73,13 +73,13 @@ class Freelancer extends Employee2 {
     }
 
     calculateSalary(): number {
-        console.log(`зп: ${this.hourlyRate + this.hoursWorked}`)
+        console.log(`зп: ${this.hourlyRate * this.hoursWorked}`)
         return this.hourlyRate * this.hoursWorked
     }
 }
 
-const freelancer = new FullTimeEmployee(200, 100)
-const fullTimeEmp = new Freelancer(400, 180)
+const fullTimeEmp = new FullTimeEmployee(200, 100)
+const freelancer = new Freelancer(400, 180)
 
 freelancer.calculateSalary()
 
@@ -92,9 +92,9 @@ interface Dictionary {
 }
 
 class MultiLanguageDictionary {
-    private dictionary:Dictionary = {}
+    private dictionary: Dictionary = {}
 
-    addWord(language: string, word: string, translation: any):string {
+    addWord(language: string, word: string, translation: any): string {
         if (!this.dictionary[language]) {
             this.dictionary[language] = {};
         }
@@ -102,7 +102,7 @@ class MultiLanguageDictionary {
         return `${word} добавлено`
     }
 
-    wordTranslation(language: string, word: string):any {
+    wordTranslation(language: string, word: string): any {
         return this.dictionary[language][word];
     }
 }
