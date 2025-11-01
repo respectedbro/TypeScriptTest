@@ -1,69 +1,87 @@
 //1
-
-enum ProductCategory {
-    Electronics,
-    Books,
-    Clothing
+class Person {
+    name: string
+    age: number
 }
 
-const getCategoryDiscount = (category: ProductCategory): number => {
-    switch (category) {
-        case ProductCategory.Books:
-            return 10;
-        case ProductCategory.Electronics:
-            return 5;
-        case ProductCategory.Clothing:
-            return 0;
-        default:
-            return 0
+class Organization {
+    name: string
+    employees: number
+}
+
+const worker: Person = {
+    name: 'Max',
+    age: 30
+}
+
+const someOrganization: Organization = {
+    name: 'Apple',
+    employees: 1000
+}
+
+const printDetails = (type: Person | Organization): void => {
+    if ('age' in type) {
+        console.log(type.name)
+    } else {
+        console.log(type.name)
     }
 }
 
-console.log(getCategoryDiscount(ProductCategory.Books));
+printDetails(worker)
+printDetails(someOrganization)
 
 //2
 
-enum DifficultyLevel {
-    Easy = 'Easy',
-    Medium = 'Medium',
-    Hard = 'Hard'
-}
-
-const getTimeLimit = (level: DifficultyLevel): number => {
-    switch (level) {
-        case DifficultyLevel.Easy:
-            return 10;
-        case DifficultyLevel.Medium:
-            return 20;
-        case DifficultyLevel.Hard:
-            return 30;
+const processInput = (value: string | number | null) => {
+    if (typeof value === 'string') {
+        return value.toUpperCase()
+    } else if (typeof value === 'number') {
+        return value * 10
+    } else if (value === null) {
+        return 'empty value'
     }
 }
-
-console.log(DifficultyLevel.Hard)
+console.log(processInput(10))
+console.log(processInput('hello'))
+console.log(processInput(null))
 
 //3
 
-enum ShippingStatus {
-    Pending,
-    Shipped,
-    Delivered,
-    Returned
+interface Car {
+    startsEngine(): string
 }
 
-const getStatusMessage =(status:ShippingStatus) => {
-    switch (status) {
-        case ShippingStatus.Pending:
-           return  'Ожидает подтверждения'
-        case ShippingStatus.Shipped:
-            return 'В пути'
-        case ShippingStatus.Delivered:
-            return 'Доставлено'
-        case ShippingStatus.Returned:
-            return 'Возврат'
+interface Bicycle {
+    pedal(): string
+}
 
+const isCar = (vehicle: Car | Bicycle): vehicle is Car => {
+    return (vehicle as Car).startsEngine !== undefined
+}
+
+const isBicycle = (vehicle: Car | Bicycle): vehicle is Bicycle => {
+    return (vehicle as Bicycle).pedal !== undefined
+}
+
+const identifyVehicle = (vehicle: Car | Bicycle) => {
+    if (isCar(vehicle)) {
+        console.log(vehicle.startsEngine())
+    }
+    if (isBicycle(vehicle)) {
+        console.log(vehicle.pedal())
     }
 }
 
-console.log(getStatusMessage(ShippingStatus.Shipped))
+const bmw: Car = {
+    startsEngine() {
+        return "Запускаю двигатель";
+    }
+}
+const bmx: Bicycle = {
+    pedal() {
+        return "крутанул педали";
+    }
+}
 
+identifyVehicle(bmw);
+identifyVehicle(bmx);
