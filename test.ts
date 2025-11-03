@@ -1,87 +1,87 @@
 //1
-class Person {
-    name: string
-    age: number
+
+const userName: { name: string; surname: string } = {
+    name: 'alex',
+    surname: 'Dil',
 }
 
-class Organization {
-    name: string
-    employees: number
+const userAddress: { address: string; houseNum: number } = {
+    address: 'Broadway',
+    houseNum: 22,
 }
 
-const worker: Person = {
-    name: 'Max',
-    age: 30
+const merge = <T, U>(obj1: T, obj2: U): T & U => {
+    return {...obj1, ...obj2}
 }
 
-const someOrganization: Organization = {
-    name: 'Apple',
-    employees: 1000
-}
-
-const printDetails = (type: Person | Organization): void => {
-    if ('age' in type) {
-        console.log(type.name)
-    } else {
-        console.log(type.name)
-    }
-}
-
-printDetails(worker)
-printDetails(someOrganization)
+console.log(merge(userName, userAddress))
 
 //2
 
-const processInput = (value: string | number | null) => {
-    if (typeof value === 'string') {
-        return value.toUpperCase()
-    } else if (typeof value === 'number') {
-        return value * 10
-    } else if (value === null) {
-        return 'empty value'
-    }
+interface Dictionary<T> {
+    [key: string]: T
 }
-console.log(processInput(10))
-console.log(processInput('hello'))
-console.log(processInput(null))
+
+const createDictionary = <T>(): Dictionary<T> => {
+    return {}
+}
+
+const addToDictionary = <T>(
+    dict: Dictionary<T>,
+    key: string,
+    value: T
+): Dictionary<T> => {
+    return {...dict, [key]: value}
+}
+
+const removeFromDictionary = <T>(dict: Dictionary<T>, key: string): Dictionary<T> => {
+    const newDict = {...dict}
+    delete newDict[key]
+    return newDict
+}
+
+let myDict: Dictionary<string> = {}
+myDict = addToDictionary(myDict, 'cat', 'кот')
+myDict = addToDictionary(myDict, 'dog', 'пёс')
+
+console.log(myDict)
+
+myDict = removeFromDictionary(myDict, 'cat')
+console.log(myDict);
 
 //3
 
-interface Car {
-    startsEngine(): string
-}
+const filterArray = <T>(arr: T[], typeItem: (item: T) => boolean): T[] => {
+    const res: T[] = [];
 
-interface Bicycle {
-    pedal(): string
-}
+    for (let i = 0; i < arr.length; i++) {
+        const item = arr[i]
 
-const isCar = (vehicle: Car | Bicycle): vehicle is Car => {
-    return (vehicle as Car).startsEngine !== undefined
-}
-
-const isBicycle = (vehicle: Car | Bicycle): vehicle is Bicycle => {
-    return (vehicle as Bicycle).pedal !== undefined
-}
-
-const identifyVehicle = (vehicle: Car | Bicycle) => {
-    if (isCar(vehicle)) {
-        console.log(vehicle.startsEngine())
+        if (typeItem(item)) {
+            res.push(item)
+        }
     }
-    if (isBicycle(vehicle)) {
-        console.log(vehicle.pedal())
-    }
+
+    return res
 }
 
-const bmw: Car = {
-    startsEngine() {
-        return "Запускаю двигатель";
-    }
-}
-const bmx: Bicycle = {
-    pedal() {
-        return "крутанул педали";
-    }
-}
+const nums = [12, 42, 15, 10, 5]
 
-identifyVehicle(bmw);
-identifyVehicle(bmx);
+const evNums = filterArray(nums, (num) => {
+    return num % 2 === 0
+})
+
+console.log(evNums)
+
+const cars = [
+    {car: 'bmw', country: 'germany'},
+    {car: 'vw', country: 'germany'},
+    {car: 'niva', country: 'russia'},
+
+]
+
+const germanyCars = filterArray(cars, (car) => {
+    return car.country === 'germany'
+})
+
+console.log(germanyCars)
