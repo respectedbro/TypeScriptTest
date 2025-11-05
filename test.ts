@@ -3,16 +3,17 @@ interface Task {
     title: string;
     deadline: string;
     priority?: string;
-    description?: number;
+    description?: string;
 }
 
-const createTask = (obj: Required<Task>): void => {
-    console.log(obj);
+const createTask = (obj: Required<Task>):Required<Task> => {
+  return obj
 };
 
-const someTask = {title: 'title', deadline: 'tomorrow', priority: 'now', description: 122};
+const someTask = {title: 'title', deadline: 'tomorrow', priority: 'now', description: 'desc'};
 
-createTask(someTask);
+console.log(createTask(someTask))
+
 
 //2
 type ProductCategory = 'electronics' | 'clothing' | 'food';
@@ -65,11 +66,12 @@ console.log(sanitizeBookData(someBook));
 
 type status = 'loading' | 'success' | 'error'
 
-const excludeLoading = (status: Exclude<status, 'loading'>) => {
-    console.log(status);
+const excludeLoading = (status: Exclude<status, 'loading'>):string=> {
+    return status
 };
 
-excludeLoading('success');
+console.log(excludeLoading('success'))
+
 excludeLoading('error');
 excludeLoading('loading');
 
